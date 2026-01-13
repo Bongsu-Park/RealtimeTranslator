@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="MauiApp152.Page_Image">
+
+    <Grid Background="#EEF0F1" Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 뒤로 가기 버튼 -->
+        <ImageButton Grid.Row="0"
+                     Source="icon_back.png"
+                     Clicked="ImageButton_Clicked"
+                     HorizontalOptions="Start"
+                     WidthRequest="30"
+                     HeightRequest="30"
+                     Margin="0,0,0,20" />
+
+        <!-- 언어 선택 스크롤 버튼 1 -->
+        <Picker Grid.Row="1" Grid.Column="0"
+                x:Name="SourceLanguagePicker" 
+                Title="Select Source Language"
+                HeightRequest="60" 
+                HorizontalOptions="Center" />
+
+        <!-- 언어 선택 스크롤 버튼 2 -->
+        <Picker Grid.Row="1" Grid.Column="1"
+                x:Name="TargetLanguagePicker" 
+                Title="Select Target Language"
+                HeightRequest="60" 
+                HorizontalOptions="Center" />
+
+        <!-- 메인 콘텐츠 영역 -->
+        <StackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="20" VerticalOptions="Center">
+            <!-- 네모 버튼 -->
+            <Button Text="파일 선택"
+                    FontSize="18"
+                    HeightRequest="150"
+                    BackgroundColor="White"
+                    TextColor="#007AFF"
+                    BorderColor="#DDDDDD"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    Clicked="OnPickFileClicked"
+                    />
+
+            <!-- 변환된 파일 표시 영역 -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="10"
+                   BorderColor="#DDDDDD"
+                   Padding="10"
+                   HeightRequest="150">
+                <Label x:Name="StatusLabel"
+                       Text="변환된 파일이 여기에 표시됩니다"
+                       FontSize="14"
+                       TextColor="Gray"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- 3개의 수직 버튼 -->
+            <StackLayout Spacing="10">
+                <Button x:Name="UploadButton"
+                        Text="파일 업로드"
+                        FontSize="18"
+                        HeightRequest="50"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"
+                        CornerRadius="25"
+                        IsEnabled="False"
+                        Clicked="OnUploadClicked"
+                        />
+                <Button x:Name="CheckButton" 
+                        Text="파일 번역 상태 확인" 
+                        FontSize="18"
+                        HeightRequest="50"
+                        BackgroundColor="#34C759"
+                        TextColor="White"
+                        CornerRadius="25"
+                        IsEnabled="False"
+                        Clicked="OnCheckClicked"
+                         />
+                <Button x:Name="DownloadButton"
+                        Text="번역 파일 다운로드"
+                        FontSize="18"
+                        HeightRequest="50"
+                        BackgroundColor="#FF9500"
+                        TextColor="White"
+                        CornerRadius="25"
+                        Clicked="OnDownloadClicked" 
+                        IsEnabled="False"
+                        />
+            </StackLayout>
+        </StackLayout>
+    </Grid>
+</ContentPage>

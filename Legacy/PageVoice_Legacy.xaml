@@ -1,0 +1,460 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+			 x:Class="MauiApp152.Page_Voice">
+	<ContentPage.Content>
+		<Grid Background="#EEF0F1">
+			<Grid Margin="30,10,30,30">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="30" />
+					<RowDefinition Height="40" />
+					<RowDefinition />
+					<RowDefinition Height="60" />
+					<RowDefinition Height="80" />
+				</Grid.RowDefinitions>
+
+				<Grid Grid.Row="0"
+					  Margin="-15,0,0,0">
+					<HorizontalStackLayout>
+						<ImageButton Source="icon_back.png"
+									 Clicked="ImageButton_Clicked"
+									 Scale="0.5"
+									 HorizontalOptions="Center"
+									 Margin="0,-10,0,0"
+									 WidthRequest="30"
+									 HeightRequest="30"></ImageButton>
+					</HorizontalStackLayout>
+				</Grid>
+				
+				<Grid Grid.Row="1">
+
+					<HorizontalStackLayout>
+						<ImageButton  toolkit:DockLayout.DockPosition="Left" IsVisible="False"
+									  Source="icon_nav.png"
+									  HorizontalOptions="Center"
+									  VerticalOptions="Center"
+									  Margin="0,-10,0,0"
+									  Scale="0.7"></ImageButton>
+					</HorizontalStackLayout>
+
+					<toolkit:DockLayout Margin="0,-10,0,0">
+						<Label HorizontalTextAlignment="Center"
+							   Margin="0,0,0,0"
+							   FontSize="14"
+							   FontFamily="Poppins-Light"
+							   FontAttributes="None"
+							   TextColor="#4A4C58"
+							   VerticalOptions="Center"
+							   Text="Listening..."></Label>
+					</toolkit:DockLayout>
+				</Grid>
+
+				<Grid Grid.Row="2"
+					  Margin="0,0,0,20"
+					  MaximumHeightRequest="3000"
+					  MinimumHeightRequest="640">
+					<ScrollView x:Name="scrollView"
+								VerticalOptions="FillAndExpand"
+								Scrolled="OnScrollViewScrolled">
+						<StackLayout x:Name="stackLang">
+							<Border Margin="20,20,20,20"
+									Background="#E7EEFE"
+									StrokeShape="RoundRectangle 20,20,20,20"
+									StrokeThickness="0">
+								<Border.Shadow>
+									<Shadow Brush="#BDE8F9"
+											Radius="20"
+											Opacity="1" />
+								</Border.Shadow>
+								<StackLayout VerticalOptions="Start"
+											 Spacing="10">
+									<StackLayout Orientation="Horizontal"
+												 HorizontalOptions="Center">
+										<Image Source="icon_wave.png"
+											   Scale="0.7"
+											   HeightRequest="100"
+											   Aspect="AspectFit">
+										</Image>
+									</StackLayout>
+
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_uk.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="New Delhi's traffic-clogged streets are home to more than 30 million people, and the city is regularly ranked as one of the most polluted urban areas on the planet."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Medium"
+											   TextColor="Black" />
+									</StackLayout>
+								</StackLayout>
+							</Border>
+
+							<Border Margin="20,20,20,20"
+									Background="#E7EEFE"
+									StrokeShape="RoundRectangle 20,20,20,20"
+									StrokeThickness="0">
+								<Border.Shadow>
+									<Shadow Brush="#BDE8F9"
+											Radius="20"
+											Opacity="1" />
+								</Border.Shadow>
+								<StackLayout VerticalOptions="Start"
+											 Spacing="10">
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_uk.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="But air quality worsened on Friday after a thunderous night of firecrackers lit as part of Diwali celebrations, despite city authorities last month banning their sale and use."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Light"
+											   TextColor="#5190FC" />
+									</StackLayout>
+
+
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_sp.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="Pero la calidad del aire empeoró el viernes después de una atronadora noche de petardos encendidos como parte de las celebraciones de Diwali, a pesar de que las autoridades de la ciudad prohibieron el mes pasado su venta y uso."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Medium"
+											   TextColor="Black" />
+									</StackLayout>
+
+									<StackLayout Orientation="Horizontal"
+												 HorizontalOptions="End"
+												 VerticalOptions="Center"
+												 Spacing="10">
+										<Frame WidthRequest="20"
+											    Margin="0,0,20,10"
+											   HeightRequest="20"
+											   Padding="0"
+											   BackgroundColor="Transparent"
+											   BorderColor="Transparent"
+											   HasShadow="False">
+											<Image Source="icon_share_white.png" HeightRequest="16"  />
+										</Frame>
+
+										<Frame WidthRequest="20"
+											   Margin="0,0,20,10"
+											   HeightRequest="20"
+											   Padding="0"
+											   BackgroundColor="Transparent"
+											   BorderColor="Transparent"
+											   HasShadow="False">
+											<Image Source="icon_close.png"
+												   HeightRequest="16" />
+										</Frame>
+									</StackLayout>
+								</StackLayout>
+							</Border>
+
+							<Border Margin="20,20,20,20"
+									Background="#E7EEFE"
+									StrokeShape="RoundRectangle 20,20,20,20"
+									StrokeThickness="0">
+								<Border.Shadow>
+									<Shadow Brush="#BDE8F9"
+											Radius="20"
+											Opacity="1" />
+								</Border.Shadow>
+								<StackLayout VerticalOptions="Start"
+											 Spacing="10">
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_uk.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="It listed New Delhi as worst in the world, just above smoke-choked Lahore in neighbouring Pakistan, 400 kilometres (250 miles) to the northeast."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Light"
+											   TextColor="#5190FC" />
+									</StackLayout>
+
+
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_sp.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="Clasificó a Nueva Delhi como la peor del mundo, justo por encima de Lahore, en el vecino Pakistán, a 400 kilómetros (250 millas) al noreste, asolada por el humo."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Medium"
+											   TextColor="Black" />
+									</StackLayout>
+
+									<StackLayout Orientation="Horizontal"
+												 HorizontalOptions="End"
+												 VerticalOptions="Center"
+												 Spacing="10">
+										<Frame WidthRequest="20"
+											   Margin="0,0,20,10"
+											   HeightRequest="20"
+											   Padding="0"
+											   BackgroundColor="Transparent"
+											   BorderColor="Transparent"
+											   HasShadow="False">
+											<Image Source="icon_share_white.png"
+												   HeightRequest="16" />
+										</Frame>
+
+										<Frame WidthRequest="20"
+											   Margin="0,0,20,10"
+											   HeightRequest="20"
+											   Padding="0"
+											   BackgroundColor="Transparent"
+											   BorderColor="Transparent"
+											   HasShadow="False">
+											<Image Source="icon_close.png"
+												   HeightRequest="16" />
+										</Frame>
+									</StackLayout>
+								</StackLayout>
+							</Border>
+
+
+							<Border Margin="20,20,20,20"
+									Background="#E7EEFE"
+									StrokeShape="RoundRectangle 20,20,20,20"
+									StrokeThickness="0">
+								<Border.Shadow>
+									<Shadow Brush="#BDE8F9"
+											Radius="20"
+											Opacity="1" />
+								</Border.Shadow>
+								<StackLayout VerticalOptions="Start"
+											 Spacing="10">
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_uk.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="Many residents celebrated at home, holding a family meal and lighting small candles in praise of the Hindu goddess Lakshmi and symbolising the victory of light over darkness."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Light"
+											   TextColor="#5190FC" />
+									</StackLayout>
+
+
+									<StackLayout Orientation="Horizontal">
+										<Frame WidthRequest="25"
+											   Margin="10,0,0,0"
+											   HeightRequest="25"
+											   CornerRadius="50"
+											   Padding="0"
+											   HasShadow="False"
+											   BorderColor="Transparent"
+											   HorizontalOptions="Center"
+											   VerticalOptions="Center"
+											   BackgroundColor="Transparent">
+											<Image Source="flag_sp.png"
+												   Aspect="AspectFill" />
+										</Frame>
+
+										<Label Margin="10,0,10,10"
+											   Text="Muchos residentes celebraron en casa, realizando una comida familiar y encendiendo pequeñas velas en alabanza a la diosa hindú Lakshmi y simbolizando la victoria de la luz sobre la oscuridad."
+											   HorizontalTextAlignment="Start"
+											   HorizontalOptions="StartAndExpand"
+											   VerticalOptions="Center"
+											   FontSize="14"
+											   FontFamily="Poppins-Medium"
+											   TextColor="Black" />
+									</StackLayout>
+
+									<StackLayout Orientation="Horizontal"
+												 HorizontalOptions="End"
+												 VerticalOptions="Center"
+												 Spacing="10">
+										<Frame WidthRequest="20"
+											   Margin="0,0,20,10"
+											   HeightRequest="20"
+											   Padding="0"
+											   BackgroundColor="Transparent"
+											   BorderColor="Transparent"
+											   HasShadow="False">
+											<Image Source="icon_share_white.png"
+												   HeightRequest="16" />
+										</Frame>
+
+										<Frame WidthRequest="20"
+											   Margin="0,0,20,10"
+											   HeightRequest="20"
+											   Padding="0"
+											   BackgroundColor="Transparent"
+											   BorderColor="Transparent"
+											   HasShadow="False">
+											<Image Source="icon_close.png"
+												   HeightRequest="16" />
+										</Frame>
+									</StackLayout>
+								</StackLayout>
+							</Border>
+
+
+						</StackLayout>
+					</ScrollView>
+				</Grid>
+
+				<Grid Grid.Row="3">
+					<Border Margin="50,0,50,0"
+							HeightRequest="55"
+							Background="#E7EEFE"
+							StrokeShape="RoundRectangle 20,20,20,20"
+							StrokeThickness="0">
+						<Border.Shadow>
+							<Shadow Brush="#BDE8F9"
+									Radius="20"
+									Opacity="0.9" />
+						</Border.Shadow>
+
+						<VerticalStackLayout VerticalOptions="Center">
+							<toolkit:DockLayout Margin="0,14,0,0">
+								<Label toolkit:DockLayout.DockPosition="Left"
+									   Margin="20,0,0,0"
+									   x:Name="lblLangFrom"
+									   FontSize="16"
+									   WidthRequest="65"
+									   FontFamily="Poppins-Medium"
+									   TextColor="#4A4C58"
+									   Text="English"></Label>
+
+								<Label toolkit:DockLayout.DockPosition="Right"
+									   WidthRequest="65"
+									   x:Name="lblLangTo"
+									   Margin="0,0,20,0"
+									   FontSize="16"
+									   FontFamily="Poppins-Medium"
+									   FontAttributes="None"
+									   TextColor="#4A4C58"
+									   Text="Spanish"></Label>
+
+								<ImageButton   Source="change.png" Clicked="ImageButton_Clicked_1"
+											   HorizontalOptions="Center"
+											   Margin="0,-10,0,0"
+											   WidthRequest="50"
+											   HeightRequest="25"></ImageButton>
+
+
+							</toolkit:DockLayout>
+						</VerticalStackLayout>
+					</Border>
+
+				</Grid>
+
+				<Grid Grid.Row="4">
+					<toolkit:DockLayout Margin="0,14,0,0">
+
+						<ImageButton  toolkit:DockLayout.DockPosition="Left"
+									  Source="image.png"
+									  HorizontalOptions="Start"
+									  Margin="100,-10,0,0"
+									  Scale="0.5"></ImageButton>
+
+						<ImageButton  toolkit:DockLayout.DockPosition="Right"
+									  Source="text.png"
+									  Margin="0,-10,100,0"
+									  Scale="0.5"></ImageButton>
+
+						<ImageButton Scale="1.5"
+									 Source="icoin_voice_btn.png"
+									 CornerRadius="50"></ImageButton>
+
+
+
+					</toolkit:DockLayout>
+				</Grid>
+
+			</Grid>
+		</Grid>
+
+	</ContentPage.Content>
+
+</ContentPage>

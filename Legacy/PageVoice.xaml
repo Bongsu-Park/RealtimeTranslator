@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="MauiApp152.PageVoice">
+    <ContentPage.Content>
+        <Grid Background="#EEF0F1">
+            <Grid Margin="30,10,30,30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                    <!-- 상단 바 -->
+                    <RowDefinition Height="Auto" />
+                    <!-- 녹음 버튼 및 시간 표시 -->
+                    <RowDefinition Height="*" />
+                    <!-- 작업 영역 -->
+                </Grid.RowDefinitions>
+
+                <!-- 상단 네비게이션 바 -->
+                <Grid Grid.Row="0" Margin="-15,0,0,0">
+                    <HorizontalStackLayout>
+                        <ImageButton Source="icon_back.png"
+                                     Clicked="ImageButton_Clicked"
+                                     Scale="0.5"
+                                     HorizontalOptions="Center"
+                                     Margin="0,-10,0,0" />
+                    </HorizontalStackLayout>
+                   
+
+                </Grid>
+
+                <!-- 녹음 버튼 및 시간 표시 -->
+                <VerticalStackLayout Grid.Row="1" 
+                                     VerticalOptions="Start" 
+                                     HorizontalOptions="Center" 
+                                     Spacing="5"
+                                     Margin="0,20,0,0">
+                    <!-- 언어 선택 스크롤 버튼 -->
+                    <Picker x:Name="LanguagePicker" Title="Select Target Language(Source Language only Korean)" TextColor="White" BackgroundColor="Gray" HeightRequest="60"  />
+                    <ImageButton Scale="0.5"
+                                 Source="icoin_voice_btn.png"
+                                 x:Name="StartStopButton"
+                                 Clicked="StartStopButton_Clicked"
+                                 CornerRadius="50" />
+
+                    <!-- 녹음 진행 시간 표시 -->
+                    <Label x:Name="RecordingTimeLabel" Text="00:00:00" HorizontalOptions="Center" TextColor="Black" />
+
+
+                    <!-- 마이크 볼륨 표시 영역 -->
+                    <ProgressBar x:Name="VolumeProgressBar" 
+             Progress="0" 
+             HeightRequest="40"
+             ProgressColor="#4CAF50"
+             BackgroundColor="#E0E0E0"
+             Margin="0,10,0,10" />
+                </VerticalStackLayout>
+
+                <!-- 작업 영역 -->
+                <Border Grid.Row="2"
+                        Background="#E7EEFE"
+                        StrokeShape="RoundRectangle 20,20,20,20"
+                        StrokeThickness="0"
+                        Margin="0,20,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="#BDE8F9"
+                                Radius="60"
+                                Opacity="1" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Padding="10" Spacing="10">
+                        <Label x:Name="OriginalTextLabel" 
+                               Text="Original Text" 
+                               TextColor="Gray" 
+                               FontSize="16" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" />
+                        
+                        
+                        
+                        <Label x:Name="TranslationLabel" 
+                               Text="Translated Text" 
+                               TextColor="Black" 
+                               FontSize="16" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" />
+                    </VerticalStackLayout>
+
+                    <!-- 여기에 작업 영역 내용을 추가할 수 있습니다 -->
+                </Border>
+                
+            </Grid>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

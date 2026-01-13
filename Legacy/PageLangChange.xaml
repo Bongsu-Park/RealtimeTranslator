@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+			 x:Class="MauiApp152.Page_History">
+	<ContentPage.Content>
+		<Grid Background="#EEF0F1">
+			<Grid Margin="30,10,30,30">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="30" />
+					<RowDefinition />
+					<RowDefinition Height="60" />
+					<RowDefinition Height="80" />
+				</Grid.RowDefinitions>
+
+				<Grid Grid.Row="0"  
+					  Margin="-15,0,0,0">
+					<HorizontalStackLayout>
+						<ImageButton Source="icon_back.png"
+									 Clicked="ImageButton_Clicked"
+									 Scale="0.5"
+									 HorizontalOptions="Center"
+									 Margin="0,-10,0,0"
+									 WidthRequest="30"
+									 HeightRequest="30"></ImageButton>
+					</HorizontalStackLayout>
+				</Grid>
+				
+				<Grid Grid.Row="1"
+					  Margin="0,0,0,50"
+					  MaximumHeightRequest="3000"
+					  MinimumHeightRequest="680">
+					<Border Margin="20,0,20,20"
+							MaximumHeightRequest="3000"
+							MinimumHeightRequest="680"
+							Background="#E7EEFE"
+							StrokeShape="RoundRectangle 20,20,20,20"
+							StrokeThickness="0">
+						<Border.Shadow>
+							<Shadow Brush="#BDE8F9"
+									Radius="30"
+									Opacity="0.5" />
+						</Border.Shadow>
+
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition Height="35" />
+								<RowDefinition Height="50" />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+
+							<Grid Grid.Row="0">
+								<VerticalStackLayout>
+									<Label HorizontalTextAlignment="Center"
+										   x:Name="lblLangHint"
+										   Margin="0,10,0,0"
+										   FontSize="14"
+										   FontFamily="Poppins-Medium"
+										   FontAttributes="None"
+										   TextColor="#4A4C58"
+										   Text="Translate from"></Label>
+								</VerticalStackLayout>
+							</Grid>
+							<Grid Grid.Row="1" Margin="0,0,0,5">
+								<Border Margin="20,0,20,0"
+										HeightRequest="45"
+										Background="#F0F0F3"
+										StrokeShape="RoundRectangle 20,20,20,20"
+										StrokeThickness="0">
+									<!--<Border.Shadow>
+										<Shadow Brush="#BDE8F9"
+												Radius="20"
+												Opacity="1" />
+									</Border.Shadow>-->
+
+									<VerticalStackLayout VerticalOptions="Center">
+										<toolkit:DockLayout Margin="0,14,0,0">
+											<ImageButton toolkit:DockLayout.DockPosition="Left"
+														 Source="icon_search.png"
+														 HorizontalOptions="Center"
+														 Margin="0,-10,0,0"
+														 WidthRequest="30"
+														 HeightRequest="30"></ImageButton>
+
+											<Label Margin="0,-10,20,0"
+												   VerticalOptions="Center"
+												   FontSize="14"
+												   FontFamily="Poppins-Medium"
+												   FontAttributes="None"
+												   TextColor="#0091FF"
+												   Text="Select Language"></Label>
+
+										</toolkit:DockLayout>
+									</VerticalStackLayout>
+								</Border>
+
+							</Grid>
+							<Grid Grid.Row="2">
+
+								<ScrollView x:Name="scrollView"
+											VerticalOptions="FillAndExpand"
+											Scrolled="OnScrollViewScrolled">
+									<StackLayout x:Name="stackLang">
+
+									</StackLayout>
+								</ScrollView>
+
+								<BoxView BackgroundColor="Transparent"
+										 HeightRequest="100"
+										 VerticalOptions="Start">
+									<BoxView.Background>
+										<LinearGradientBrush EndPoint="0,1">
+											<GradientStop Color="#E7EEFE"
+														  Offset="0.1" />
+											<GradientStop Color="Transparent"
+														  Offset="0.9" />
+										</LinearGradientBrush>
+									</BoxView.Background>
+								</BoxView>
+
+								<!--<BoxView BackgroundColor="Transparent"
+										 HeightRequest="100"
+										 VerticalOptions="End">
+									<BoxView.Background>
+										<LinearGradientBrush EndPoint="0,1">
+
+											<GradientStop Color="Transparent"
+														  Offset="0.9" />
+											<GradientStop Color="#E7EEFE"
+														  Offset="0.1" />
+										</LinearGradientBrush>
+									</BoxView.Background>
+								</BoxView>-->
+							</Grid>
+						</Grid>
+					</Border>
+
+
+				</Grid>
+
+				<Grid Grid.Row="2">
+					<VerticalStackLayout>
+						<Border Margin="50,0,50,0"
+								HeightRequest="55"
+								Background="#E7EEFE"
+								StrokeShape="RoundRectangle 20,20,20,20"
+								StrokeThickness="0">
+							<Border.Shadow>
+								<Shadow Brush="#BDE8F9"
+										Radius="20"
+										Opacity="1" />
+							</Border.Shadow>
+
+							<VerticalStackLayout VerticalOptions="Center">
+								<toolkit:DockLayout Margin="0,14,0,0">
+
+									<Grid toolkit:DockLayout.DockPosition="Left">
+										<Button Margin="20,-15,0,0"
+												HorizontalOptions="Center"
+												WidthRequest="100"
+												BackgroundColor="White"
+												HeightRequest="5" />
+										<Label Margin="20,0,0,0"
+											   Text="Spanish"
+											   HorizontalTextAlignment="Center"
+											   HorizontalOptions="Center"
+											   x:Name="lblLangFrom"
+											   FontSize="16"
+											   FontFamily="Poppins-Medium"
+											   TextColor="#4A4C58" />
+									</Grid>
+
+									<Label toolkit:DockLayout.DockPosition="Right"
+										   x:Name="lblLangTo"
+										   HorizontalOptions="Center"
+										   Margin="0,0,0,0"
+										   WidthRequest="100"
+										   FontSize="16"
+										   FontFamily="Poppins-Medium"
+										   FontAttributes="None"
+										   TextColor="#4A4C58"
+										   Text="English"></Label>
+
+									<ImageButton   Source="change.png"
+												   Clicked="ImageButton_Clicked_1"
+												   HorizontalOptions="Center"
+												   Margin="0,-10,0,0"
+												   WidthRequest="50"
+												   HeightRequest="25"></ImageButton>
+
+								</toolkit:DockLayout>
+							</VerticalStackLayout>
+						</Border>
+					</VerticalStackLayout>
+				</Grid>
+
+				<Grid Grid.Row="3"
+					  Margin="0,14,0,0">
+					<HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+						<Button  BackgroundColor="#0091FF"
+								 x:Name="btnSelect"
+								 TextColor="White"
+								 HorizontalOptions="CenterAndExpand"
+								 Margin="0,-10,0,0"
+								 FontSize="18"
+								 FontFamily="Poppins-Regular"
+								 FontAttributes="None"
+								 WidthRequest="300"
+								 HeightRequest="25" 
+								 Text="Select" />
+					</HorizontalStackLayout>
+				</Grid>
+
+			</Grid>
+		</Grid>
+	</ContentPage.Content>
+</ContentPage>

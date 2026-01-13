@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp152.Page_Text">
+    <ContentPage.Content>
+        <!-- 메인 그리드: 전체 페이지 레이아웃 -->
+        <Grid BackgroundColor="#EEF0F1">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <!-- 상단 바 -->
+                    <RowDefinition Height="*" />
+                    <!-- 번역 영역 -->
+                    <RowDefinition Height="Auto" />
+                    <!-- 하단 버튼 -->
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 상단 바: 뒤로 가기 버튼 -->
+                <ImageButton Grid.Row="0" Grid.Column="0"
+                             Source="icon_back.png"
+                             Clicked="ImageButton_Clicked"
+                             HeightRequest="30"
+                             WidthRequest="30"
+                             HorizontalOptions="Start"
+                             VerticalOptions="Center" />
+
+                <!-- 언어 선택 스크롤 버튼 1-->
+                <Picker Grid.Row="0" Grid.Column="0"
+                        x:Name="SourceLanguagePicker" 
+                        Title="Select Source Language"
+                        HeightRequest="60" 
+                        HorizontalOptions="Center" 
+                        TextColor="White" 
+                        BackgroundColor="Gray" />
+
+                <!-- 언어 선택 스크롤 버튼 2-->
+                <Picker Grid.Row="0" Grid.Column="1"
+                        x:Name="TargetLanguagePicker" 
+                        Title="Select Target Language"
+                        HeightRequest="60" 
+                        HorizontalOptions="Center" 
+                        TextColor="White" 
+                        BackgroundColor="Gray" />
+
+                <!-- 번역 영역 -->
+                <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- 입력 영역 -->
+                    <Frame Grid.Row="0" 
+                           BackgroundColor="#E7EEFE"
+                           CornerRadius="20"
+                           Padding="15"
+                           Margin="0,0,0,10"
+                           HorizontalOptions="FillAndExpand">
+                        <Grid>
+                            <Label Text="Translate from"
+                                   FontSize="14"
+                                   TextColor ="Black"
+                                   FontFamily="Poppins-Medium"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Start" />
+                        </Grid>
+
+                        <VerticalStackLayout>
+
+                            <Entry x:Name="InputText" Placeholder="텍스트를 입력하세요" 
+                             FontSize="16" TextColor="Black" VerticalOptions="FillAndExpand" />
+
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- 출력 영역 -->
+                    <Frame Grid.Row="1" 
+                           BackgroundColor="#E7EEFE"
+                           CornerRadius="20"
+                           Padding="15"
+                           Margin="0,10,0,0"
+                           HorizontalOptions="FillAndExpand">
+                        <Grid>
+                            <Label Text="Translate to"
+                                   FontSize="14"
+                                   FontFamily="Poppins-Medium"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Start" />
+                        </Grid>
+
+                        <Label x:Name="TranslatedLabel" Text="번역 결과." 
+                        FontSize="16" TextColor="Black" VerticalOptions="CenterAndExpand" />
+
+                    </Frame>
+                </Grid>
+
+                <!-- 하단 버튼 -->
+            <Button Grid.Row="2" Grid.ColumnSpan="2"
+                        Text="Translate"
+                        Clicked="OnTranslateClicked"
+                        BackgroundColor="#0091FF"
+                        TextColor="White"
+                        FontSize="18"
+                        FontFamily="Poppins-Regular"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        VerticalOptions="End"
+                        HorizontalOptions="FillAndExpand" />
+            </Grid>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

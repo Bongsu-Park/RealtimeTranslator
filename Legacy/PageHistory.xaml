@@ -1,0 +1,77 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp152.PageHistory_2">
+    <ContentPage.Content>
+        <Grid BackgroundColor="#EEF0F1">
+            <Grid Margin="15,10,15,15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- 뒤로 가기 버튼 -->
+                <ImageButton Grid.Row="0"
+                             Source="icon_back.png"
+                             Clicked="ImageButton_Clicked"
+                             HeightRequest="25"
+                             WidthRequest="25"
+                             HorizontalOptions="Start"
+                             VerticalOptions="Center"
+                             Aspect="AspectFit"
+                             Margin="0,5,0,5" />
+
+                <!-- 통합된 번역 기록 영역 -->
+                <Frame Grid.Row="1"
+                       BackgroundColor="#E7EEFE"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="10"
+                       MaximumHeightRequest="600"
+                       VerticalOptions="Start">
+                    <StackLayout Spacing="8">
+                        <Label Text="번역 기록"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                        <BoxView HeightRequest="1" Color="LightGray" />
+                        <ScrollView MaximumHeightRequest="600">
+                            <ListView x:Name="TranslationHistoryList"
+                                      HasUnevenRows="True"
+                                      SeparatorVisibility="None">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <ViewCell>
+                                            <StackLayout Padding="0,3">
+                                                <Label Text="{Binding OriginalText}"
+                                                       FontSize="14"
+                                                       LineBreakMode="WordWrap"
+                                                       MaxLines="-1" />
+                                                <Label Text="{Binding TranslatedText}"
+                                                       FontSize="14"
+                                                       TextColor="#007AFF"
+                                                       LineBreakMode="WordWrap"
+                                                       MaxLines="-1" />
+                                                <BoxView HeightRequest="1" Color="LightGray" Margin="0,3" />
+                                            </StackLayout>
+                                        </ViewCell>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </ScrollView>
+                    </StackLayout>
+                </Frame>
+
+                <!-- 파일 선택 버튼 -->
+                <Button Grid.Row="2"
+                        Text="파일 선택"
+                        Clicked="OnFileSelectClicked"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Margin="0,8,0,0"
+                        HeightRequest="40" />
+            </Grid>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
